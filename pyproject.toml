@@ -1,5 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "energy-demand-forecasting"
-version = "0.1.0"
-authors = [{ name="Geno Joshua", email="133131809+GenoJ83@users.noreply.github.com" }]
-requires-python = ">=3.9"
+version = "1.1.0"
+description = "Smart-grid hourly energy demand forecasting with rolling-origin walk-forward backtesting, conformal quantile intervals, and CLI"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Geno Joshua", email = "133131809+GenoJ83@users.noreply.github.com" }]
+requires-python = ">=3.10"
+keywords = ["time-series", "forecasting", "energy", "smart-grid", "backtesting"]
+dependencies = ["numpy>=1.24.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "ruff>=0.6.0", "mypy>=1.10.0"]
+
+[project.scripts]
+energy-forecast = "src.cli.forecast_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
